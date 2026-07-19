@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Problem Solver Assessment</title>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="brand">The Problem Solver Assessment<small>Career Readiness Self-Score</small></div>
+    <div class="progress-wrap hidden" id="progressWrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">Section 1 of 6</div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="screen" id="screen-intro">
+    <div class="hero">
+      <div class="kicker">Self-Assessment · 5–7 minutes</div>
+      <h1>How ready are you to be chosen instead of screened out?</h1>
+      <p class="lead">Score yourself honestly across six dimensions employers actually pay for. No right answers — just an honest snapshot of where you stand today, and exactly what to work on next.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="App.start()">Begin the assessment</button>
+        <span style="color:var(--ice);font-size:13px;">30 statements · takes about 6 minutes</span>
+      </div>
+    </div>
+    <div class="intro-body">
+      <div class="intro-grid" id="introGrid"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen hidden" id="screen-quiz">
+    <div class="quiz">
+      <div class="cat-head">
+        <div class="cat-eyebrow"><span class="dot"></span><span id="catEyebrow">DIMENSION 1 OF 6</span></div>
+        <h2 id="catTitle"></h2>
+        <p id="catDesc"></p>
+      </div>
+      <div id="statements"></div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" id="btnBack" onclick="App.back()">Back</button>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div class="dots" id="dots"></div>
+          <div class="hint" id="hint">Answer all five statements to continue</div>
+        </div>
+        <button class="btn btn-primary" id="btnNext" onclick="App.next()">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="screen hidden" id="screen-results">
+    <div class="results">
+      <div class="result-hero">
+        <div class="kicker">Your Results</div>
+        <div class="level-badge"><span class="num" id="levelNum">3</span><span id="levelName">Problem Solver</span></div>
+        <h1 id="levelHeadline"></h1>
+        <p id="levelDesc"></p>
+        <div class="score-strip">
+          <div class="score-item"><div class="big" id="overallPct">0%</div><div class="lbl">Overall Score</div></div>
+          <div class="score-item"><div class="big" id="strongestName">—</div><div class="lbl">Strongest Dimension</div></div>
+          <div class="score-item"><div class="big" id="growthName">—</div><div class="lbl">Biggest Growth Area</div></div>
+        </div>
+      </div>
+
+      <div class="chart-section">
+        <div class="chart-wrap">
+          <svg id="radar" viewBox="0 0 400 400" width="100%" style="max-width:320px;"></svg>
+          <div class="chart-caption">Each axis is one dimension, scored 0–100%. The further out, the stronger that dimension is today.</div>
+        </div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="growth-section">
+        <h3 class="section-title">Where to focus next</h3>
+        <p class="section-sub">Your two lowest-scoring dimensions — and one concrete step for each, this week.</p>
+        <div class="growth-cards" id="growthCards"></div>
+      </div>
+
+      <div class="cta-section">
+        <div class="cta-box">
+          <div>
+            <h3>Retake it in 90 days</h3>
+            <p>Growth areas shift as you practice them. Revisit this assessment quarterly to see the Career Evolution Model level move.</p>
+          </div>
+          <button class="btn btn-primary" onclick="App.restart()">Restart Assessment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Part of <em>Stop Chasing Jobs. Start Solving Problems.</em> — The Problem Solver Career Blueprint™</footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
